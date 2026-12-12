@@ -483,21 +483,18 @@ form.enq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;pad
    <a href="mailto:roy.aistdio@gmail.com"><small>Email</small><b>roy.aistdio@gmail.com</b></a>
    <a href="tel:+917981224850"><small>Phone</small><b>+91 79812 24850</b></a>
    <a href="https://wa.me/917981224850"><small>WhatsApp</small><b>+91 79812 24850</b></a>
-   <a href="https://instagram.com/"><small>Instagram</small><b>[@INSTAGRAM HANDLE]</b></a>
    <a href="https://www.instagram.com/thebrandinghouse.co/"><small>Instagram · The Branding House</small><b>@thebrandinghouse.co</b></a>
-   <div><small>Studios</small><b>Hyderabad and Bangalore, India</b><small style="margin-top:6px">[ADDRESS: full studio address and Google Maps link]</small></div>
+   <div><small>Studios</small><b>Hyderabad and Bangalore, India</b></div>
   </div>
-  <form class="enq" id="enq" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-   <input type="hidden" name="form-name" value="enquiry"><p hidden><label>Leave this empty <input name="bot-field"></label></p>
+  <form class="enq" id="enq" name="enquiry" novalidate>
    <div class="f"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
    <div class="f"><label for="q-phone">Phone or WhatsApp</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
    <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
    <div class="f"><label for="q-div">Which studio?</label><select id="q-div" name="division"><option>Roy AI Studio</option><option>Roy Design Studio</option><option>The Branding House</option><option>Not sure yet</option></select></div>
    <div class="f"><label for="q-type">Project type</label><input id="q-type" name="type" placeholder="Trailer, website, monthly reels…"></div>
-   <div class="f"><label for="q-bud">Budget range</label><select id="q-bud" name="budget"><option>Let's discuss</option><option>[BUDGET RANGE 1]</option><option>[BUDGET RANGE 2]</option><option>[BUDGET RANGE 3]</option></select></div>
    <div class="f w"><label for="q-msg">About the project</label><textarea id="q-msg" name="message" placeholder="Story, timeline, references, links"></textarea></div>
    <p class="err" id="qerr" hidden>Please add your name and a phone number.</p>
-   <div class="f w"><button class="btn" type="submit" style="justify-self:start">Send enquiry</button></div>
+   <div class="f w"><button class="btn" type="submit" style="justify-self:start">Send on WhatsApp</button><small style="display:block;margin-top:8px;color:var(--mute)">Your enquiry opens in WhatsApp, ready to send to the studio.</small></div>
    <div class="done" id="qdone" hidden></div>
   </form>
  </div></div>
@@ -518,7 +515,18 @@ form.enq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;pad
 .spec{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
 .spec div{background:var(--bg2);padding:14px 18px}.spec small{display:block;color:var(--mute);font-size:13px}.spec b{font-weight:600}
 .close{position:fixed;top:16px;right:16px;z-index:71;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#0c0c10;color:var(--ink);font-size:22px;cursor:pointer}
-@media(max-width:760px){.mbody{grid-template-columns:1fr}.mbox .pic{aspect-ratio:4/3}}
+.mgal{padding:0 clamp(22px,4vw,48px) clamp(22px,4vw,48px)}
+.mgal h3{font-size:19px;margin:8px 0 16px}
+.pairs{display:grid;gap:22px;margin-bottom:34px}
+.pair{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pair span{position:absolute;left:10px;top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:4px 9px;border-radius:99px}
+.pair figcaption{grid-column:1/-1;color:var(--mute);font-size:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.gal img:first-child{grid-column:1/-1;aspect-ratio:auto}
+@media(max-width:760px){.pair,.gal{grid-template-columns:1fr}.mbody{grid-template-columns:1fr}.mbox .pic{aspect-ratio:4/3}}
 </style>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Project details"><button class="close" id="mclose" aria-label="Close">✕</button><div class="mbox" id="mbox"></div></div>
 
@@ -578,14 +586,17 @@ const DK={ai:'ai',ds:'ds',bh:'bh'};
 const W=[
  {id:'suryaputra',yt:'https://youtu.be/5YY_W8QcDSw',t:'Suryaputra Anime',anime:1,d:['ai'],c:['Anime','Mythology','Trailers'],s:'In production',y:'2026',cl:'Roy Studios original',a:'sun',p:'fire',feat:1,pipe:1,
   w:'The story of Karna. An official 60-second trailer in painterly 2.5D animation, with a photoreal climax sequence, "The Curses Come Home", in development.',tools:'Higgsfield, AI video models, painterly 2.5D look development'},
+ {id:'rukmini',yt:'videos/alias-rukmini-vfx-breakdown.mp4',t:'Alias Rukmini',d:['ai'],c:['Films','Hybrid','VFX'],s:'In production',y:'2026',cl:'[CLIENT]',a:'stage',p:'dawn',feat:1,
+  w:'A hybrid film shot on a bare white stage marked for tracking, then rebuilt in CG as a dreamlike world: a mirror-calm floor, tall glowing curtains and soft golden light, with each corner of the set holding a different scene from the story.',tools:'Live-action shoot on a tracked white stage, CG world building, AI compositing',
+  ba:[['img/rukmini-raw-01.jpg','img/rukmini-01.jpg','The full set'],['img/rukmini-raw-02.jpg','img/rukmini-03.jpg','The sewing machine'],['img/rukmini-raw-03.jpg','img/rukmini-06.jpg','Close-up'],['img/rukmini-raw-04.jpg','img/rukmini-12.jpg','The writer’s desk']],
+  gal:['img/rukmini-04.jpg','img/rukmini-02.jpg','img/rukmini-05.jpg','img/rukmini-07.jpg','img/rukmini-08.jpg','img/rukmini-09.jpg','img/rukmini-10.jpg','img/rukmini-11.jpg']},
  {id:'kotappa',yt:'https://youtu.be/xbGWtQb2zhI',t:'Kotappa Konda Charithra',d:['ai'],c:['Films','Mythology'],s:'Completed',y:'[YEAR]',cl:'[CLIENT]',a:'temple',p:'dawn',feat:1,
   w:'A mythological film telling the complete sthala puranam of Kotappakonda. It opens on the sacred hill today and travels back to the age of the Daksha Yajna.',tools:'AI video models, AI-generated mythological sequences, cinematic narration'},
  {id:'suravaram',t:'Suravaram',d:['ai'],c:['Films','Historical'],s:'Completed',y:'[YEAR]',cl:'[CLIENT / PRODUCER]',a:'paper',p:'sepia',feat:1,
   w:'A social-drama biopic of freedom fighter Suravaram Pratap Reddy, told by his granddaughter in the present day, with his life in flashback and AI animation woven into the narration.',tools:'Live-action shoot, AI animation'},
  {id:'ilamma',t:'Porutalli Chakali Ilamma',d:['ai','ds'],c:['Theatre','LED Stage'],s:'2026',y:'2026',cl:'[THEATRE COMPANY]',a:'stage',p:'stage',feat:1,
-  w:'LED stage backgrounds for the theatre play: period-accurate stills and animated loops of the Dora’s gadi, its rooms and the village streets, made to look newly built in their own era.',tools:'AI image and video generation, LED loop design'},
- {id:'aliasrukmini',yt:'videos/alias-rukmini-vfx-breakdown.mp4',t:'Alias Rukmini',d:['ai'],c:['Films','Hybrid filmmaking','VFX'],s:'In production',y:'2026',cl:'Feature film',a:'vr',p:'gold',feat:1,pipe:1,
-  w:'A feature film made with hybrid filmmaking. Actors are shot on a plain stage with tracking markers, then the world is built around them: a cathedral of paper, a burning kitchen, a writer\'s room. The VFX breakdown shows each shot as filmed and as finished, with background replacement, relighting and CG environments that leave the performance untouched.',tools:'AI background replacement, relighting, CG environments, Nuke, ComfyUI'},
+  w:'LED stage backgrounds for the theatre play: period-accurate stills and animated loops of the Dora’s gadi, its rooms and the village streets, made to look newly built in their own era.',tools:'AI image and video generation, LED loop design',galh:'Stage backgrounds',
+  gal:['img/ilamma-01.jpg','img/ilamma-02.jpg','img/ilamma-03.jpg','img/ilamma-04.jpg','img/ilamma-05.jpg','img/ilamma-06.jpg','img/ilamma-07.jpg','img/ilamma-08.jpg','img/ilamma-09.jpg','img/ilamma-10.jpg','img/ilamma-11.jpg']},
  {id:'sayanna',yt:'https://youtu.be/eKtNyUh4F8o',t:'Panduga Sayanna',d:['ai','ds'],c:['Theatre'],s:'Completed',y:'[YEAR]',cl:'[THEATRE COMPANY]',a:'stage',p:'gold',
   w:'A hybrid theatre play, where live performance and AI-made visuals share the stage.',tools:'AI video, stage projection and LED'},
  {id:'samalamma',yt:'https://youtu.be/X1zLKkJbL70',t:'Samalamma Jathara',d:['ai'],c:['Documentary','Historical'],s:'Completed',y:'[YEAR]',cl:'[CLIENT]',a:'jathara',p:'fire',
@@ -612,7 +623,7 @@ const W=[
   w:'A story of strength for the FIF Karnataka women fitness model category. The reel passed 12,000 likes on Instagram.',tools:'Shoot, edit and storytelling'},
  {id:'joy',t:'Joy Hospitals: AI medical reels',d:['bh','ai'],c:['Reels','Healthcare'],s:'Ongoing · monthly',y:'2026',cl:'Joy Hospitals',a:'cell',p:'rose',feat:1,
   w:'A monthly reels programme for a gynaecologist-led hospital: cinematic 3D medical animation, doctor-led education and women’s-health awareness on topics such as early pregnancy and PCOS.',tools:'Omni 1.1, 3D medical animation'},
- {id:'prospera',t:'Pooja Prospera',d:['bh'],c:['Reels','Real estate','Ad films'],s:'Ongoing',y:'2026',cl:'Pooja Prospera',a:'plots',p:'dawn',
+ {id:'prospera',pub:0,t:'Pooja Prospera',d:['bh'],c:['Reels','Real estate','Ad films'],s:'Ongoing',y:'2026',cl:'Pooja Prospera',a:'plots',p:'dawn',
   w:'A six-reel commercial series for a plotted venture near Cherlapally railway station, revealing location and master plan through Telugu dialogue scenes.',tools:'AI video models, Telugu dialogue'},
  {id:'political',t:'AI Political Media Studio',d:['bh'],c:['Campaigns','Reels'],s:'Ongoing',y:'2026',cl:'[PARTY / CANDIDATE]',a:'crowd',p:'gold',
   w:'Campaign content made with AI: songs, speeches, development-programme films and social reels.',tools:'AI video, AI voice, music'},
@@ -624,7 +635,7 @@ const W=[
   w:'The first portfolio site for the studio: selected films with YouTube links, capabilities, founders and contact, in a bold editorial layout.',tools:'Custom web build, Netlify'},
  {id:'pitchpaddle',site:'https://pitchpaddle.netlify.app',t:'Pitch & Paddle',d:['ds'],c:['Websites','Sports and fitness','Hospitality'],s:'Live',y:'2026',cl:'Pitch & Paddle, Anantapur',a:'web',p:'teal',feat:1,
   w:'A website for a pickleball, box-cricket turf and café venue off NH44 in Anantapur: photo gallery hero, slot booking by court and day with peak pricing, café menu, price table and directions.',tools:'Custom web build, Netlify'},
- {id:'roystudiosweb',site:'https://roystudios.netlify.app',t:'Roy Studios website',d:['ds'],c:['Websites','Branding'],s:'Live',y:'2026',cl:'In-house',a:'web',p:'gold',
+ {id:'roystudiosweb',site:'https://falling-art-1002.harshazofficial.workers.dev',t:'Roy Studios website',d:['ds'],c:['Websites','Branding'],s:'Live',y:'2026',cl:'In-house',a:'web',p:'gold',
   w:'One home for three studios, with a scroll-driven tile wall, studio pages, filterable works, project pages and an enquiry form that reaches the studio inbox.',tools:'Custom web build, Netlify Forms'},
  {id:'che',t:'Che',d:['ai'],c:['Films','Historical'],s:'In development',y:'Upcoming',cl:'Roy Studios original',a:'road',p:'dawn',pipe:1,
   w:'A Telugu feature film on the life of Che Guevara, from birth to death, told from his own point of view in a photoreal look.',tools:'Photoreal AI feature pipeline'},
@@ -637,7 +648,7 @@ const SHOT={"pitchpaddle": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 W.forEach(w=>{if(w.site&&SHOT[w.id])w.shot=SHOT[w.id]});
 const VIS=W.filter(w=>w.pub);
 const byId=Object.fromEntries(W.map(w=>[w.id,w]));
-const CLIENTS=[['Government of Telangana','Bathukamma festival song'],['Joy Hospitals','Monthly medical reels'],['Pooja Prospera','Real-estate reel series'],['Royal Boutique','Online store and jewellery shoots'],['Café Zara','Ambience reels'],['[CLIENT: Kotappa Konda Charithra]','Mythological film'],['[CLIENT: Suravaram]','Feature film'],['[CLIENT: Chakali Ilamma play]','LED stage backgrounds'],['[CLIENT: Samalamma Jathara]','Documentary']];
+const CLIENTS=[['Government of Telangana','Bathukamma festival song'],['Joy Hospitals','Monthly medical reels'],['Royal Boutique','Online store and jewellery shoots'],['Café Zara','Ambience reels']];
 
 /* ---------- PROCEDURAL ART ---------- */
 const PS={fire:[['#1a0703','#b6391a','#ffd27a'],['#09060f','#5a1b33','#ff8a3d'],['#1d1410','#e07a3f','#fff0b8']],
@@ -704,7 +715,7 @@ const hash=s=>[...s].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7)>>>0||1;
 /* frames: list of [kind,seed,frameIndex,palette,label] */
 const frames=(list,showPh=false)=>`<div class="frames">${list.map((x,i)=>`<div class="fr${i?'':' on'}">${art(x.k,x.s,x.f,x.p)}${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}${showPh&&!x.img?`<span class="ph">${esc(x.l)}</span>`:''}</div>`).join('')}</div>`;
 const ytId=u=>(String(u||'').match(/(?:youtu\.be\/|v=)([\w-]{11})/)||[])[1];
-const MEDIA={"anime": ["img/anime-1.jpg", "img/anime-2.jpg", "img/anime-3.jpg"], "bathukamma": ["img/bathukamma-1.jpg", "img/bathukamma-2.jpg", "img/bathukamma-3.jpg"], "blacksaree": ["img/blacksaree-1.jpg"], "cafezara": ["img/cafezara-1.jpg"], "ethnic": ["img/ethnic-1.jpg", "img/ethnic-2.jpg"], "fitness": ["img/fitness-1.jpg"], "friends": ["img/friends-1.jpg", "img/friends-2.jpg"], "kotappa": ["img/kotappa-1.jpg", "img/kotappa-2.jpg", "img/kotappa-3.jpg"], "maanu": ["img/maanu-1.jpg", "img/maanu-2.jpg", "img/maanu-3.jpg"], "reel": ["img/reel-1.jpg"], "samalamma": ["img/samalamma-1.jpg", "img/samalamma-2.jpg"], "sayanna": ["img/sayanna-1.jpg", "img/sayanna-2.jpg", "img/sayanna-3.jpg"], "suryaputra": ["img/suryaputra-1.jpg", "img/suryaputra-2.jpg", "img/suryaputra-3.jpg"], "tbhboutique": ["img/tbhboutique-1.jpg", "img/tbhboutique-2.jpg", "img/tbhboutique-3.jpg"], "tbhlaunch": ["img/tbhlaunch-1.jpg"], "aliasrukmini": ["img/aliasrukmini-1.jpg", "img/aliasrukmini-2.jpg", "img/aliasrukmini-3.jpg", "img/aliasrukmini-4.jpg"], "uhp": ["img/uhp-1.jpg", "img/uhp-2.jpg", "img/uhp-3.jpg"]};
+const MEDIA={"ilamma": ["img/ilamma-01.jpg", "img/ilamma-03.jpg", "img/ilamma-10.jpg"], "rukmini": ["img/rukmini-01.jpg", "img/rukmini-02.jpg", "img/rukmini-03.jpg"], "anime": ["img/anime-1.jpg", "img/anime-2.jpg", "img/anime-3.jpg"], "bathukamma": ["img/bathukamma-1.jpg", "img/bathukamma-2.jpg", "img/bathukamma-3.jpg"], "blacksaree": ["img/blacksaree-1.jpg"], "cafezara": ["img/cafezara-1.jpg"], "ethnic": ["img/ethnic-1.jpg", "img/ethnic-2.jpg"], "fitness": ["img/fitness-1.jpg"], "friends": ["img/friends-1.jpg", "img/friends-2.jpg"], "kotappa": ["img/kotappa-1.jpg", "img/kotappa-2.jpg", "img/kotappa-3.jpg"], "maanu": ["img/maanu-1.jpg", "img/maanu-2.jpg", "img/maanu-3.jpg"], "reel": ["img/reel-1.jpg"], "samalamma": ["img/samalamma-1.jpg", "img/samalamma-2.jpg"], "sayanna": ["img/sayanna-1.jpg", "img/sayanna-2.jpg", "img/sayanna-3.jpg"], "suryaputra": ["img/suryaputra-1.jpg", "img/suryaputra-2.jpg", "img/suryaputra-3.jpg"], "tbhboutique": ["img/tbhboutique-1.jpg", "img/tbhboutique-2.jpg", "img/tbhboutique-3.jpg"], "tbhlaunch": ["img/tbhlaunch-1.jpg"], "uhp": ["img/uhp-1.jpg", "img/uhp-2.jpg", "img/uhp-3.jpg"]};
 const med=w=>MEDIA[w.id]||(w.shot?[w.shot]:[]);
 const thumb=w=>w.yt?`https://i.ytimg.com/vi/${ytId(w.yt)}/hqdefault.jpg`:undefined;
 const wf=(w,n=3)=>[...Array(n)].map((_,i)=>({k:w.a,s:hash(w.id),f:i,p:w.p,l:`[IMAGE: ${w.t}, still ${i+1}]`,img:(()=>{const m=med(w);return m.length?m[i%m.length]:(i===0?thumb(w):undefined)})()}));
@@ -712,7 +723,7 @@ const df=k=>DIV[k].wall.map((id,i)=>{const w=byId[id];return {k:w.a,s:hash(w.id)
 const divTag=w=>w.d.map(k=>`<span style="color:${DIV[k].ac}">${DIV[k].name.replace('Roy ','')}</span>`).join('');
 
 /* ---------- HOME: WALL ---------- */
-const WALL=[['div','ai','1/3','1/2',1],['w','suryaputra','3/4','1/2'],['w','anime','4/5','1/2'],['div','ds','5/7','1/3',1],['w','kotappa','1/2','2/4'],['w','sayanna','2/3','2/3'],['w','bathukamma','2/3','3/4'],['w','cafezara','5/6','3/4'],['w','boutique','6/7','3/4'],['div','bh','1/3','4/5',1],['w','aliasrukmini','3/4','4/5'],['hy','hybrid','4/5','4/5'],['w','ethnic','5/6','4/5'],['w','uhp','6/7','4/5']];
+const WALL=[['div','ai','1/3','1/2',1],['w','suryaputra','3/4','1/2'],['w','anime','4/5','1/2'],['div','ds','5/7','1/3',1],['w','kotappa','1/2','2/4'],['w','sayanna','2/3','2/3'],['w','bathukamma','2/3','3/4'],['w','cafezara','5/6','3/4'],['w','boutique','6/7','3/4'],['div','bh','1/3','4/5',1],['w','rukmini','3/4','4/5'],['hy','hybrid','4/5','4/5'],['w','ethnic','5/6','4/5'],['w','uhp','6/7','4/5']];
 const grid=$('#grid');
 grid.insertAdjacentHTML('beforeend',WALL.map(([type,id,c,r,big])=>{
  let href,fr,kicker,title,ac;
@@ -751,7 +762,7 @@ Object.keys(DIV).forEach(k=>{const d=DIV[k],ws=VIS.filter(w=>w.d.includes(k));
  <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Works</h2><div class="wgrid">${ws.filter(w=>!(k==='ai'&&w.anime)).map(wcard).join('')}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">What we do</h2><div class="svc rv">${d.svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">How we work</h2><div class="proc rv">${d.proc.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Packages</h2><div class="pk">${d.pk.map((p,i)=>`<div class="rv${i===1?' hi':''}"><h3>${p[0]}</h3><div class="pr">From ₹ [PRICE]</div><div class="pn">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-div="${d.name}">Ask for a quote</a></div>`).join('')}</div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Packages</h2><div class="pk">${d.pk.map((p,i)=>`<div class="rv${i===1?' hi':''}"><h3>${p[0]}</h3><div class="pr">Price on request</div><div class="pn">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-div="${d.name}">Ask for a quote</a></div>`).join('')}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap two"><h2 class="rv">Questions</h2><div class="faq rv">${d.faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></div>
  <div class="cta rv" style="border-color:${d.ac}"><h2>Start with ${d.name}.</h2><p class="lede">Tell us about the project and we'll come back with a plan and a quote.</p><div class="row"><a class="btn" href="#contact" data-div="${d.name}" style="background:${d.ac};border-color:${d.ac}">Enquire now</a><a class="btn ghost" href="https://wa.me/917981224850">WhatsApp</a></div></div></div>`});
 function siteCards(){return ['pitchpaddle','boutique','uhp','roystudiosweb','royai'].map(i=>byId[i]).filter(w=>w&&w.pub&&w.site).map(w=>`<a class="site rv" href="${esc(w.site)}"><div class="bar"><i></i><i></i><i></i><span>${esc(w.site.replace(/^https?:\/\//,''))}</span></div><div class="shot">${(w.shot||med(w)[0])?`<img src="${w.shot||med(w)[0]}" alt="${esc(w.t)} homepage">`:''}</div><div class="t"><h3>${esc(w.t)}</h3><p>${esc(w.w.split(':')[0])}</p><span class="go">${w.app?'Open the app ↗':'Visit site ↗'}</span></div></a>`).join('')}
@@ -774,10 +785,12 @@ renderF();
 
 /* ---------- ABOUT / CLIENTS ---------- */
 $('#portrait').innerHTML=frames([{k:'stage',s:2,f:0,p:'stage',l:'[IMAGE: Harshavardhan Royal portrait]'},{k:'sun',s:4,f:1,p:'fire',l:'[IMAGE: Harshavardhan on set]'}]);
-const TEAM=[['Harshavardhan Royal','Founder · Entrepreneur, Creative Director, Filmmaker, Gen AI Artist','[IMAGE: Harshavardhan portrait]'],['BM Reddy','Co-founder · Theatre director, Amruth Award, 7 Nandi Awards','[IMAGE: BM Reddy portrait]'],['[TEAM MEMBER]','[ROLE]','[IMAGE: team photo]'],['[TEAM MEMBER]','[ROLE]','[IMAGE: team photo]']];
+const TEAM=[['Harshavardhan Royal','Founder · Entrepreneur, Creative Director, Filmmaker, Gen AI Artist','[IMAGE: Harshavardhan portrait]'],['BM Reddy','Co-founder · Theatre director, Amruth Award, 7 Nandi Awards','[IMAGE: BM Reddy portrait]']];
 $('#team').innerHTML=TEAM.map((m,i)=>`<div class="mem rv"><div class="pic">${frames([{k:['stage','temple','previs','web'][i],s:i+11,f:i%3,p:['stage','dawn','cool','gold'][i],l:m[2]}])}</div><div class="t"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div></div>`).join('');
 $('#clist').innerHTML=CLIENTS.map(c=>`<div class="rv"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
-$('#tq').innerHTML=['Joy Hospitals','Pooja Prospera','Royal Boutique'].map(n=>`<figure class="rv"><blockquote>[TESTIMONIAL: a short quote from ${n}, in their own words, with permission]</blockquote><figcaption>[NAME, ROLE], ${n}</figcaption></figure>`).join('');
+/* Client quotes: add ['quote','Name, role','Client'] entries to show the 'In their words' section */
+const QUOTES=[];
+if(QUOTES.length){$('#tq').innerHTML=QUOTES.map(q=>`<figure class="rv"><blockquote>${esc(q[0])}</blockquote><figcaption>${esc(q[1])}, ${esc(q[2])}</figcaption></figure>`).join('')}else{$('#tq').closest('.band').style.display='none'}
 
 /* ---------- FRAME CYCLER ---------- */
 let tick=0;
@@ -841,10 +854,11 @@ function show(){
 }
 /* ---------- WORK DETAIL ---------- */
 const modal=$('#modal');
+const galHTML=w=>(w.ba||w.gal)?`<div class="mgal">${w.ba?`<h3>On set, then in the film</h3><div class="pairs">${w.ba.map(([a,b,l])=>`<figure class="pair"><div><img src="${esc(a)}" alt="${esc(l)}, as shot on the white stage" loading="lazy"><span>On set</span></div><div><img src="${esc(b)}" alt="${esc(l)}, finished shot" loading="lazy"><span>Final</span></div><figcaption>${esc(l)}</figcaption></figure>`).join('')}</div>`:''}${w.gal?`<h3>${esc(w.galh||'Stills')}</h3><div class="gal">${w.gal.map((g,i)=>`<img src="${esc(g)}" alt="${esc(w.t)}, still ${i+1}" loading="lazy">`).join('')}</div>`:''}</div>`:'';
 function openWork(w){
  $('#mbox').innerHTML=`<div class="pic">${frames(wf(w))}${w.site?'':w.yt||w.ig?`<a class="play" role="button" tabindex="0" data-vid="${esc(w.yt||w.ig[0])}" aria-label="Play the video"></a>`:`<span class="play" role="img" aria-label="Video placeholder"></span>`}</div>
  <div class="mbody"><div><div class="dots" style="margin:0 0 14px">${divTag(w)}</div><h2>${esc(w.t)}</h2><p class="lede">${esc(w.w)}</p>${w.site?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(w.site)}">${w.app?'Open the app demo ↗':'Visit the live site ↗'}</a>`:w.yt?`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" role="button" tabindex="0" data-vid="${esc(w.yt)}">▶ Play film</a>`:w.ig?`<div style="display:flex;gap:8px;flex-wrap:wrap">${w.ig.map((l,i)=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" role="button" tabindex="0" data-vid="${esc(l)}">▶ Play reel${w.ig.length>1?' '+(i+1):''}</a>`).join('')}</div>`:''}<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#contact" data-div="${DIV[w.d[0]].name}">Make something like this</a><a class="btn ghost" href="#works">All works</a></div></div>
- <div class="spec"><div><small>Status</small><b>${esc(w.s)}</b></div><div><small>Client</small><b>${esc(w.cl)}</b></div><div><small>Year</small><b>${esc(w.y)}</b></div><div><small>Category</small><b>${esc(w.c.join(', '))}</b></div><div><small>Tools and pipeline</small><b>${esc(w.tools||'')}</b></div></div></div>`;
+ <div class="spec"><div><small>Status</small><b>${esc(w.s)}</b></div>${/^\[/.test(w.cl||'[')?'':`<div><small>Client</small><b>${esc(w.cl)}</b></div>`}${/^\[/.test(w.y||'[')?'':`<div><small>Year</small><b>${esc(w.y)}</b></div>`}<div><small>Category</small><b>${esc(w.c.join(', '))}</b></div><div><small>Tools and pipeline</small><b>${esc(w.tools||'')}</b></div></div></div>${galHTML(w)}`;
  modal.hidden=false;document.body.style.overflow='hidden';document.title=w.t+' | Roy Studios';$('#mclose').focus();
 }
 function closeWork(silent){if(modal.hidden)return;modal.hidden=true;document.body.style.overflow='';if(!silent)location.hash=route.last||'works'}
@@ -859,18 +873,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-div],a[da
 $('#menu').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(o))});
 
 /* ---------- ENQUIRY ---------- */
-$('#enq').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
+$('#enq').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
  if(!v('name')||!v('phone')){$('#qerr').hidden=false;return}$('#qerr').hidden=true;
- const t=`New enquiry for ${v('division')}\nName: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nProject: ${v('type')}\nBudget: ${v('budget')}\n\n${v('message')}`;
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
- let sent=false;
- try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});sent=r.ok}catch(err){sent=false}
- btn.disabled=false;btn.textContent='Send enquiry';
+ const t=`New enquiry for ${v('division')}\nName: ${v('name')}\nPhone: ${v('phone')}${v('email')?`\nEmail: ${v('email')}`:''}${v('type')?`\nProject: ${v('type')}`:''}${v('message')?`\n\n${v('message')}`:''}`;
+ const wa=`https://wa.me/917981224850?text=${encodeURIComponent(t)}`;
+ const mail=`mailto:roy.aistdio@gmail.com?subject=${encodeURIComponent('Enquiry: '+v('division'))}&body=${encodeURIComponent(t)}`;
+ const a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  const d=$('#qdone');d.hidden=false;
- const alt=`<div class="row"><a class="btn${sent?' ghost':''}" href="https://wa.me/917981224850?text=${encodeURIComponent(t)}">${sent?'Also message on WhatsApp':'Send on WhatsApp'}</a><a class="btn ghost" href="mailto:roy.aistdio@gmail.com?subject=${encodeURIComponent('Enquiry: '+v('division'))}&body=${encodeURIComponent(t)}">Send by email</a></div>`;
- d.innerHTML=sent?`<b style="font-family:Archivo">Thank you, ${esc(v('name'))}. Your enquiry has reached the studio.</b><p style="margin:6px 0 0;color:var(--mute)">We'll reply within one working day. For anything urgent, message us on WhatsApp.</p>${alt}`
-  :`<b style="font-family:Archivo">Your enquiry is ready to send.</b><p style="margin:6px 0 0;color:var(--mute)">We couldn't send it from this page just now. Send it on WhatsApp or by email instead, and we'll reply within one working day.</p>${alt}`;
- if(sent)f.reset();
+ d.innerHTML=`<b style="font-family:Archivo">Thank you, ${esc(v('name'))}. Your enquiry is ready in WhatsApp.</b><p style="margin:6px 0 0;color:var(--mute)">Press send in WhatsApp and we'll reply within one working day. If WhatsApp didn't open, use a button below.</p><div class="row"><a class="btn" href="${wa}" target="_blank" rel="noopener">Open WhatsApp</a><a class="btn ghost" href="${mail}">Send by email</a></div>`;
  d.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 
