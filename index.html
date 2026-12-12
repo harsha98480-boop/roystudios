@@ -220,7 +220,7 @@ p{margin:0 0 1em;max-width:66ch}
 <style>
 .hyb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center}
 .ba{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);--x:50%}
-.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba svg,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .after{clip-path:inset(0 0 0 var(--x))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--gold2);z-index:3;pointer-events:none}
 .ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold2);color:#140e02;display:grid;place-items:center;font-weight:800}
@@ -346,9 +346,14 @@ p{margin:0 0 1em;max-width:66ch}
   <p>Shoot your actors on a real, ordinary location. We rebuild everything around them in AI: the set, the sky, the era and the light. Their performance stays exactly as it was.</p>
   <div class="row"><a class="btn" href="#contact" data-div="Roy AI Studio">Plan a hybrid shoot</a><a class="btn ghost" href="#ai-studio">Roy AI Studio</a></div>
  </div></div>
- <div class="band"><div class="wrap"><h2 class="rv">Works</h2><div class="wgrid" id="hybworks"></div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="stackhd rv"><h2>Alias Rukmini</h2><p class="lede" style="margin:0">Our hybrid feature film. The whole story was shot on one bare white stage with tracking markers, then rebuilt around the actors as a dreamlike world: a mirror-calm floor, tall glowing curtains and soft golden light. Every performance is untouched.</p></div>
+  <div class="row rv" style="margin:22px 0 30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" role="button" tabindex="0" data-vid="videos/alias-rukmini-vfx-breakdown.mp4">▶ Watch the VFX breakdown</a><a class="btn ghost" href="#work-rukmini">Open the project</a></div>
+  <div class="pairs rv" id="hybrk"></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Works</h2><div class="wgrid" id="hybworks"></div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap two">
-  <div class="rv"><h2>Drag the frame.</h2><p class="lede" style="margin-top:18px">On the left, the plate as shot on the day. On the right, the same frame after the Roy pipeline: a new world, relit to match, with the actor untouched.</p><p style="color:var(--mute)">This is how mythological, historical and fantasy films can be made on a small production's budget, and how big productions can add epic shots without building them.</p></div>
+  <div class="rv"><h2>Drag the frame.</h2><p class="lede" style="margin-top:18px">On the left, a frame from Alias Rukmini as shot on the day: a bare white stage with tracking markers. On the right, the same frame after the Roy pipeline: a new world, relit to match, with every actor untouched.</p><p style="color:var(--mute)">This is how mythological, historical and fantasy films can be made on a small production's budget, and how big productions can add epic shots without building them.</p></div>
   <div class="ba rv" id="ba2"></div>
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap">
@@ -749,7 +754,7 @@ $('#marq').innerHTML=mq+mq;
 /* ---------- BEFORE / AFTER ---------- */
 const raw=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#8d9aa3"/><rect y="150" width="400" height="100" fill="#7a7466"/><rect x="20" y="70" width="90" height="80" fill="#a9a59b"/><rect x="290" y="90" width="110" height="60" fill="#b3aea2"/><rect x="40" y="96" width="20" height="24" fill="#6d6a62"/><path d="M0 150h400" stroke="#6a665c"/><line x1="330" y1="150" x2="330" y2="40" stroke="#555"/>${man(200,212,1.2,'#2a2420')}<text x="14" y="236" font-family="Manrope" font-size="11" fill="#2a2420">Plate: open ground, afternoon light</text></svg>`;
 const done=(()=>{const u='hb',r=rng(4);return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="after">${sky(u,'#2a0d06','#e0782f').replace('height="300"','height="250"')}${glow(u,200,120,160)}<circle cx="200" cy="112" r="46" fill="#ffd98a"/>${hills(r,150,30,'#3a1a0e')}<g fill="#1c0d07"><rect x="30" y="80" width="80" height="80"/><path d="M24 82 70 44 116 82Z"/><rect x="290" y="70" width="90" height="90"/><circle cx="335" cy="64" r="22"/><rect x="333" y="30" width="4" height="14"/></g><g fill="#3a1a0e">${[0,1,2].map(i=>`<path d="M${300+i*26} 160v-34a10 10 0 0 1 20 0v34Z"/>`).join('')}</g><rect y="160" width="400" height="90" fill="#2b170c"/><path d="M0 160h400" stroke="#ffd98a" stroke-opacity=".5"/>${stars(r,24,'#ffe0a0',90)}${man(200,212,1.2,'#140a06')}<path d="M188 150q12-6 24 0" stroke="#ffd98a" stroke-opacity=".7" fill="none"/></svg>`})();
-const baHTML=`<span class="l1">As shot</span><span class="l2">Roy pipeline</span>${raw}${done}<span class="bar"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the raw plate with the finished hybrid shot"><span class="ph" style="bottom:10px">[VIDEO: before/after hybrid shot from your film]</span>`;
+const baHTML=`<span class="l1">As shot</span><span class="l2">Roy pipeline</span><img src="img/rukmini-raw-01.jpg" alt="Alias Rukmini: the bare white stage as shot, with tracking markers"><img class="after" src="img/rukmini-01.jpg" alt="Alias Rukmini: the same frame finished as a dreamlike CG world"><span class="bar"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the raw plate with the finished hybrid shot"><span class="ph" style="bottom:10px">[VIDEO: before/after hybrid shot from your film]</span>`;
 ['#ba1','#ba2'].forEach(s=>{const b=$(s);b.innerHTML=baHTML;b.querySelector('input').addEventListener('input',e=>b.style.setProperty('--x',e.target.value+'%'))});
 $('#hybhero').insertAdjacentHTML('afterbegin',frames([{k:'sun',s:3,f:2,p:'fire',l:'[VIDEO: hybrid filmmaking hero loop]'},{k:'temple',s:8,f:0,p:'dawn',l:'[VIDEO: hybrid filmmaking hero loop]'}]));
 
@@ -769,6 +774,7 @@ function siteCards(){return ['pitchpaddle','boutique','uhp','roystudiosweb','roy
 function wcard(w){return `<a class="wcard rv" href="#work-${w.id}"><div class="pic">${frames(wf(w,1))}${w.site?(w.app?'<span class="vid">● Live demo</span>':'<span class="vid">● Live site</span>'):w.yt?'<span class="vid">▶ Film</span>':w.ig?'<span class="vid">▶ Reel</span>':''}</div><h3>${esc(w.t)}</h3><div class="k">${esc(w.c.join(' · '))} · ${esc(w.s)}</div><div class="dots">${divTag(w)}</div></a>`}
 
 $('#sites').innerHTML=siteCards();
+$('#hybrk').innerHTML=(byId.rukmini&&byId.rukmini.ba||[]).map(([a,b,l])=>`<figure class="pair"><div><img src="${esc(a)}" alt="${esc(l)}, as shot on the white stage" loading="lazy"><span>On set</span></div><div><img src="${esc(b)}" alt="${esc(l)}, finished shot" loading="lazy"><span>Final</span></div><figcaption>${esc(l)}</figcaption></figure>`).join('');
 $('#hybworks').innerHTML=VIS.filter(w=>/hybrid/i.test(w.c.join(' ')+' '+(w.w||'')+' '+(w.t||''))).map(wcard).join('')+`<a class="wcard rv" role="button" tabindex="0" data-vid="https://youtu.be/vDHBOVaF9tk"><div class="pic">${frames([{k:'vr',s:1,f:0,p:'fire',l:'',img:'img/reel-1.jpg'},{k:'vr',s:2,f:1,p:'fire',l:'',img:'img/samalamma-1.jpg'}])}<span class="vid">▶ Film</span></div><h3>Roy Studios showreel</h3><div class="k">Hybrid filmmaking · AI films · Animation</div></a>`;
 /* ---------- WORKS FILTER ---------- */
 let fD='all',fC='All';
