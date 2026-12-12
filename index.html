@@ -43,6 +43,7 @@ p{margin:0 0 1em;max-width:66ch}
 .js .rv:not(.in){opacity:0;transform:translateY(46px)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.dhero+.band, .dhero+ .band{padding-top:clamp(48px,6vw,90px)!important}
 </style>
 </head>
 <body>
@@ -345,7 +346,8 @@ p{margin:0 0 1em;max-width:66ch}
   <p>Shoot your actors on a real, ordinary location. We rebuild everything around them in AI: the set, the sky, the era and the light. Their performance stays exactly as it was.</p>
   <div class="row"><a class="btn" href="#contact" data-div="Roy AI Studio">Plan a hybrid shoot</a><a class="btn ghost" href="#ai-studio">Roy AI Studio</a></div>
  </div></div>
- <div class="band"><div class="wrap two">
+ <div class="band"><div class="wrap"><h2 class="rv">Works</h2><div class="wgrid" id="hybworks"></div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap two">
   <div class="rv"><h2>Drag the frame.</h2><p class="lede" style="margin-top:18px">On the left, the plate as shot on the day. On the right, the same frame after the Roy pipeline: a new world, relit to match, with the actor untouched.</p><p style="color:var(--mute)">This is how mythological, historical and fantasy films can be made on a small production's budget, and how big productions can add epic shots without building them.</p></div>
   <div class="ba rv" id="ba2"></div>
  </div></div>
@@ -742,11 +744,11 @@ $('#hybhero').insertAdjacentHTML('afterbegin',frames([{k:'sun',s:3,f:2,p:'fire',
 Object.keys(DIV).forEach(k=>{const d=DIV[k],ws=VIS.filter(w=>w.d.includes(k));
  $(`[data-r="${d.id}"]`).innerHTML=`<div style="--ac:${d.ac}">
  <div class="dhero">${frames(df(k))}<div class="in"><span class="tag">${d.tag}</span><h1>${d.name}</h1><p>${d.intro}</p><div class="row"><a class="btn" href="#contact" data-div="${d.name}">Enquire with ${d.name.replace('Roy ','')}</a><a class="btn ghost" href="#works" data-filter="${k}">See the work</a>${d.ig?`<a class="btn ghost" href="${d.ig}">@thebrandinghouse.co on Instagram</a>`:''}</div></div></div>
- <div class="band"><div class="wrap"><h2 class="rv">What we do</h2><div class="svc rv">${d.svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">How we work</h2><div class="proc rv">${d.proc.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></div>
  ${k==='ds'?`<div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Websites we've built</h2><div class="sites">${siteCards()}</div></div></div>`:''}
- ${k==='ai'?`<div class="band anime-band" style="padding-top:0"><div class="wrap"><h2 class="rv">Anime</h2><p class="lede rv" style="margin:-6px 0 26px;max-width:640px">Anime and painterly 2.5D animation from the studio: mythology told in bold linework, glowing energy and cinematic light.</p><div class="wgrid">${ws.filter(w=>w.anime).map(wcard).join('')}</div></div></div>`:''}
- <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Selected works</h2><div class="wgrid">${ws.filter(w=>!(k==='ai'&&w.anime)).map(wcard).join('')}</div></div></div>
+  ${k==='ai'?`<div class="band anime-band" style="padding-top:0"><div class="wrap"><h2 class="rv">Anime</h2><p class="lede rv" style="margin:-6px 0 26px;max-width:640px">Anime and painterly 2.5D animation from the studio: mythology told in bold linework, glowing energy and cinematic light.</p><div class="wgrid">${ws.filter(w=>w.anime).map(wcard).join('')}</div></div></div>`:''}
+ <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Works</h2><div class="wgrid">${ws.filter(w=>!(k==='ai'&&w.anime)).map(wcard).join('')}</div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">What we do</h2><div class="svc rv">${d.svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">How we work</h2><div class="proc rv">${d.proc.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><h2 class="rv">Packages</h2><div class="pk">${d.pk.map((p,i)=>`<div class="rv${i===1?' hi':''}"><h3>${p[0]}</h3><div class="pr">From ₹ [PRICE]</div><div class="pn">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-div="${d.name}">Ask for a quote</a></div>`).join('')}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap two"><h2 class="rv">Questions</h2><div class="faq rv">${d.faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></div>
  <div class="cta rv" style="border-color:${d.ac}"><h2>Start with ${d.name}.</h2><p class="lede">Tell us about the project and we'll come back with a plan and a quote.</p><div class="row"><a class="btn" href="#contact" data-div="${d.name}" style="background:${d.ac};border-color:${d.ac}">Enquire now</a><a class="btn ghost" href="https://wa.me/917981224850">WhatsApp</a></div></div></div>`});
@@ -754,6 +756,7 @@ function siteCards(){return ['pitchpaddle','boutique','roystudiosweb','royai'].m
 function wcard(w){return `<a class="wcard rv" href="#work-${w.id}"><div class="pic">${frames(wf(w,1))}${w.site?'<span class="vid">● Live site</span>':w.yt?'<span class="vid">▶ Film</span>':w.ig?'<span class="vid">▶ Reel</span>':''}</div><h3>${esc(w.t)}</h3><div class="k">${esc(w.c.join(' · '))} · ${esc(w.s)}</div><div class="dots">${divTag(w)}</div></a>`}
 
 $('#sites').innerHTML=siteCards();
+$('#hybworks').innerHTML=VIS.filter(w=>/hybrid/i.test(w.c.join(' ')+' '+(w.w||'')+' '+(w.t||''))).map(wcard).join('')+`<a class="wcard rv" role="button" tabindex="0" data-vid="https://youtu.be/vDHBOVaF9tk"><div class="pic">${frames([{k:'vr',s:1,f:0,p:'fire',l:'',img:'img/reel-1.jpg'},{k:'vr',s:2,f:1,p:'fire',l:'',img:'img/samalamma-1.jpg'}])}<span class="vid">▶ Film</span></div><h3>Roy Studios showreel</h3><div class="k">Hybrid filmmaking · AI films · Animation</div></a>`;
 /* ---------- WORKS FILTER ---------- */
 let fD='all',fC='All';
 const cats=['All',...new Set(VIS.flatMap(w=>w.c))];
